@@ -42,36 +42,38 @@ export default function Header() {
 
   return (
     <>
-      <div className="fixed top-0 left-0 w-full z-[100] flex justify-center py-2 lg:py-3 pointer-events-none">
-        <div className="w-full max-w-[99vw] px-2 pointer-events-auto">
-          <header className={cn(
-            'flex flex-wrap items-center justify-between rounded-2xl lg:rounded-full transition-all duration-500 px-2 py-1 lg:px-4',
-            scrolled
-              ? 'bg-white/95 dark:bg-[#161718]/95 backdrop-blur-md shadow-lg shadow-black/5 dark:shadow-black/30'
-              : 'bg-transparent'
-          )}>
+      {/* Fixed floating pill nav wrapper */}
+      <div className="fixed top-0 left-0 w-full z-[100] flex justify-center pt-3 lg:pt-4 pointer-events-none px-3 lg:px-4">
+        <div className="w-full max-w-[1280px] pointer-events-auto">
+          <header
+            className={cn(
+              'flex flex-wrap items-center justify-between rounded-2xl lg:rounded-full transition-all duration-500',
+              'bg-white dark:bg-[#161718] pl-4 pr-2 py-2 lg:pl-5 lg:pr-2.5 lg:py-2',
+              scrolled
+                ? 'shadow-xl shadow-black/10 dark:shadow-black/40'
+                : 'shadow-md shadow-black/5 dark:shadow-black/20',
+            )}
+          >
 
             {/* Logo */}
-            <div className="flex-shrink-0 ml-2">
-              <a href="/" className="flex items-center gap-2" aria-label="Airbil home">
-                <div className="w-28 h-10 lg:w-32 lg:h-11 relative flex items-center">
-                  <span className="font-display font-bold text-xl tracking-tight text-gray-900 dark:text-white">
-                    <b>Waseem</b>Studio
-                    <span className="text-[#ccff33]">.</span>
-                  </span>
-                </div>
+            <div className="flex-shrink-0">
+              <a href="/" className="flex items-center" aria-label="WaseemStudio home">
+                <span className="font-display font-bold text-lg tracking-tight text-gray-900 dark:text-white leading-none">
+                  <b>Waseem</b>Studio
+                  <span className="text-[#ccff33]">.</span>
+                </span>
               </a>
             </div>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-8">
-              <ul className="flex items-center gap-7">
+            <nav className="hidden lg:flex items-center">
+              <ul className="flex items-center gap-6 xl:gap-8">
 
                 {/* Services dropdown */}
                 <li ref={servicesRef} className="relative"
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}>
-                  <a href="/services" className="text-sm font-light text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#ccff33] transition-colors">
+                  <a href="/services" className="text-sm font-light text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
                     Services
                   </a>
                   <AnimatePresence>
@@ -81,7 +83,7 @@ export default function Header() {
                         initial="hidden"
                         animate="visible"
                         exit="exit"
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-6 w-[560px] bg-white dark:bg-[#1a1b1d] rounded-2xl shadow-2xl p-6 z-50"
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-5 w-[560px] bg-white dark:bg-[#1a1b1d] rounded-2xl shadow-2xl p-6 z-50"
                       >
                         <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white dark:bg-[#1a1b1d] rotate-45 rounded-sm" />
                         <div className="flex gap-4">
@@ -115,13 +117,13 @@ export default function Header() {
                   </AnimatePresence>
                 </li>
 
-                <li><a href="/work" className="text-sm font-light text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#ccff33] transition-colors">Work</a></li>
+                <li><a href="/work" className="text-sm font-light text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Work</a></li>
 
                 {/* About dropdown */}
                 <li ref={aboutRef} className="relative"
                   onMouseEnter={() => setAboutOpen(true)}
                   onMouseLeave={() => setAboutOpen(false)}>
-                  <a href="/about" className="text-sm font-light text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#ccff33] transition-colors">
+                  <a href="/about" className="text-sm font-light text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
                     About
                   </a>
                   <AnimatePresence>
@@ -131,7 +133,7 @@ export default function Header() {
                         initial="hidden"
                         animate="visible"
                         exit="exit"
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-6 w-[480px] bg-white dark:bg-[#1a1b1d] rounded-2xl shadow-2xl p-6 z-50"
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-5 w-[480px] bg-white dark:bg-[#1a1b1d] rounded-2xl shadow-2xl p-6 z-50"
                       >
                         <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white dark:bg-[#1a1b1d] rotate-45 rounded-sm" />
                         <div className="flex gap-4">
@@ -166,13 +168,13 @@ export default function Header() {
                   </AnimatePresence>
                 </li>
 
-                <li><a href="/blog" className="text-sm font-light text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#ccff33] transition-colors">Blog</a></li>
-                <li><a href="/contact" className="text-sm font-light text-gray-600 dark:text-white hover:text-gray-900 dark:hover:text-[#ccff33] transition-colors">Contact</a></li>
+                <li><a href="/blog" className="text-sm font-light text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Blog</a></li>
+                <li><a href="/contact" className="text-sm font-light text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">Contact</a></li>
               </ul>
             </nav>
 
             {/* Right actions */}
-            <div className="flex items-center gap-1 pr-1">
+            <div className="flex items-center gap-1">
               <ThemeToggle />
               <div className="hidden lg:block">
                 <MagneticButton href="/contact" variant="primary">Start a project</MagneticButton>
@@ -197,9 +199,9 @@ export default function Header() {
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="basis-full overflow-hidden lg:hidden w-full"
+                  className="basis-full overflow-hidden lg:hidden w-full mt-2"
                 >
-                  <nav className="py-6 px-4 space-y-4">
+                  <nav className="py-5 px-2 space-y-4 border-t border-gray-100 dark:border-[#222325]">
                     <p className="text-xs text-gray-400 font-light">Have a look around...</p>
                     {[
                       { href: '/services', label: 'Services' },

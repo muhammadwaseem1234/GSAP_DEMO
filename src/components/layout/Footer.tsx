@@ -43,12 +43,8 @@ const company = [
   { href: '/blog', label: 'Blog' },
 ];
 
-// const socials = [
-//   { href: 'https://www.linkedin.com/company/airbil', icon: Linkedin, label: 'LinkedIn' },
-//   { href: 'https://twitter.com/airbilco', icon: Twitter, label: 'Twitter/X' },
-//   { href: 'https://www.instagram.com/airbil.ai/', icon: Instagram, label: 'Instagram' },
-//   { href: 'https://github.com/Airbil', icon: Github, label: 'GitHub' },
-// ];
+
+
 
 export default function Footer() {
   const year = new Date().getFullYear();
