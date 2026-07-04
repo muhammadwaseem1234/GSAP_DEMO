@@ -31,7 +31,7 @@ export default function Hero() {
             aria-hidden="true"
           >
             <source
-              src="https://videos.pexels.com/video-files/3048209/3048209-uhd_2560_1440_24fps.mp4"
+              src="https://servd-made-byshape.b-cdn.net/production/uploads/videos/showreel-2024-portrait_cropped.mp4"
               type="video/mp4"
             />
           </video>
